@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffeaf2">
+<title>Our Little Forever | Niharika & Subhanarayan</title>
+<style>
+:root{--pink:#e879a4;--deep:#a84270;--ink:#75445b;--paper:#fffdfd;--line:#f2cbd9}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 10% 5%,#fff 0 8%,transparent 30%),linear-gradient(160deg,#fff4f8,#fce5ee);color:var(--ink);font-family:Georgia,serif;min-height:100vh}
+button{font:inherit;cursor:pointer}
+.floating{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.float-heart{position:absolute;bottom:-40px;opacity:.45;animation:rise linear infinite;color:#e879a4}
+@keyframes rise{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.wrap{position:relative;z-index:1;max-width:760px;margin:auto;padding:18px 14px 35px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:8px 3px 14px;font:12px Arial,sans-serif;color:#a65a7d;letter-spacing:1px}
+.pill{border:1px solid #efc5d5;border-radius:30px;padding:7px 11px;background:#ffffffa8}
+.progress{height:5px;background:#f4d8e2;border-radius:9px;overflow:hidden;margin:0 3px 17px}
+.bar{height:100%;width:20%;background:linear-gradient(90deg,#e879a4,#bd5d8a);border-radius:9px;transition:width .4s}
+.book{background:#ffffffd9;border:1px solid #f1d5df;border-radius:28px;overflow:hidden;box-shadow:0 18px 55px #b45e8020}
+.hero{padding:32px 20px 27px;text-align:center;background:linear-gradient(145deg,#f9d2e0,#fff0f5)}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:3px;color:#ae5a7e}
+h1{font-size:clamp(34px,8vw,52px);line-height:1.12;color:#a84270;margin:13px 0}
+h2{font-size:clamp(25px,6vw,32px);line-height:1.2;color:#ad4b77;margin:8px 0 12px}
+h3{font-size:20px;color:#a84270;margin:7px 0}
+p{line-height:1.75;margin:8px 0}
+.sub{font:14px/1.8 Arial,sans-serif;color:#8e5c72}
+.art{margin:18px auto 10px;max-width:330px;height:145px;display:flex;align-items:center;justify-content:center;gap:13px;border-radius:24px;background:linear-gradient(135deg,#fff8fb,#fbe1eb);border:1px solid #f4d1df}
+.art span{font-size:clamp(36px,10vw,58px);filter:drop-shadow(0 5px 5px #d98ca344)}
+.art .tiny{font-size:27px;align-self:flex-start;margin-top:17px}
+.chapter{display:none;padding:25px 20px 22px;animation:fade .4s ease}
+.chapter.active{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.chapter-head{text-align:center;margin-bottom:18px}
+.chapter-num{font:700 10px Arial,sans-serif;letter-spacing:3px;color:#d16d95}
+.paper{position:relative;background:#fff;border:1px solid #f3d7e1;border-radius:18px;padding:18px 18px 17px;margin:13px 0;box-shadow:0 7px 18px #bd6d8910}
+.paper:before{content:"";position:absolute;left:0;top:15px;bottom:15px;width:4px;border-radius:5px;background:#f2b7cc}
+.paper .tag{font:700 10px Arial,sans-serif;letter-spacing:1.5px;color:#d16d95}
+.paper p{font:14px/1.85 Arial,sans-serif}
+.sticker{font-size:24px;float:right;margin-left:8px}
+.quote{font-style:italic;text-align:center;color:#a84270;font-size:17px;padding:13px 9px}
+.nav{display:flex;justify-content:space-between;gap:10px;padding:0 20px 23px}
+.nav button,.reveal{border:0;border-radius:30px;padding:12px 18px;font:700 13px Arial,sans-serif}
+.prev{background:#fff0f5;color:#a84270;border:1px solid #f0c9d8!important}
+.next,.reveal{background:linear-gradient(110deg,#e879a4,#c65d8a);color:white;box-shadow:0 7px 16px #d36d9633}
+button:disabled{opacity:.35;cursor:default}
+.secret{display:none;background:#fff5f9;border:1px dashed #df9ab5;border-radius:17px;padding:17px;margin-top:15px;text-align:center}
+.secret.show{display:block;animation:fade .4s}
+.footer{text-align:center;padding:19px 10px 24px;font:12px Arial,sans-serif;color:#b16c8b}
+.dots{display:flex;justify-content:center;gap:7px;margin:0 0 16px}
+.dot{height:7px;width:7px;border-radius:50%;background:#efd0dc}
+.dot.on{background:#cf6892;width:20px;border-radius:8px}
+@media(min-width:600px){.chapter{padding:32px 42px}.hero{padding:40px}.nav{padding:0 42px 30px}}
+</style>
+</head>
+<body>
+<div class="floating" id="floating"></div>
+<div class="wrap">
+ <div class="top"><span>♡ OUR LITTLE STORY</span><span class="pill">Made with love 💌</span></div>
+ <div class="progress"><div class="bar" id="bar"></div></div>
+ <div class="book">
+  <header class="hero">
+   <div class="eyebrow">A STORY WRITTEN BY DESTINY</div>
+   <h1>Niharika <span style="font-size:.55em">&</span><br>Subhanarayan</h1>
+   <p class="sub">Two hearts. A few plot twists. One beautiful story. ♡</p>
+   <div class="art" aria-label="Cute school, hearts and love letter illustration"><span class="tiny">🌷</span><span>🏫</span><span>💗</span><span>💌</span><span class="tiny">✨</span></div>
+   <p class="sub">Our story began in 2015–2016… and it's still being written.</p>
+  </header>
+
+  <section class="chapter active" data-chapter="0">
+   <div class="chapter-head"><div class="chapter-num">CHAPTER 01 · THE BEGINNING</div><h2>Once Upon a School Day 🏫</h2><p class="sub">Some of the sweetest stories begin in the simplest places.</p></div>
+   <div class="art"><span>📚</span><span>🧸</span><span>💞</span><span>✏️</span></div>
+   <div class="paper"><span class="sticker">🌸</span><div class="tag">2015–2016 · CLASS 8</div><h3>The First Hello</h3><p>At Panchayat Nagamani High School, Haridaspur, Niharika and Subhanarayan met in 8th class. Slowly, they got closer, and friendship turned into something special. Two young hearts began falling for each other. 🥹</p></div>
+   <div class="quote">“Little did they know, this was the start of a story they would never forget.”</div>
+  </section>
+
+  <section class="chapter" data-chapter="1">
+   <div class="chapter-head"><div class="chapter-num">CHAPTER 02 · THE FIRST HEARTBREAK</div><h2>A Goodbye & A Reunion 💌</h2><p class="sub">Even when words were missing, the feelings were still there.</p></div>
+   <div class="art"><span>🎒</span><span>🌧️</span><span>💔</span><span>🌷</span></div>
+   <div class="paper"><span class="sticker">🥺</span><div class="tag">THE UNEXPECTED GOODBYE</div><h3>When Paths Changed</h3><p>Then Subhanarayan left the school and joined another one without informing Niharika. She was heartbroken. The person who had become special was suddenly gone.</p></div>
+   <div class="paper"><span class="sticker">🏅</span><div class="tag">AFTER 2 YEARS · CLASS 10</div><h3>A Reunion Without Words</h3><p>At a prize distribution ceremony, destiny brought them face to face again. They were now from different schools. But neither spoke. There were memories and feelings, but also the pain of that unexpected goodbye.</p></div>
+   <div class="quote">“Sometimes, one look can bring back a thousand memories.”</div>
+  </section>
+
+  <section class="chapter" data-chapter="2">
+   <div class="chapter-head"><div class="chapter-num">CHAPTER 03 · DIFFERENT JOURNEYS</div><h2>Growing, Learning & Healing 🌦️</h2><p class="sub">Life took them on separate paths for a while.</p></div>
+   <div class="art"><span>📱</span><span>💌</span><span>🕊️</span><span>🌈</span></div>
+   <div class="paper"><span class="sticker">💬</span><div class="tag">A FEW YEARS LATER</div><h3>The Message That Started Again</h3><p>After one or two years, Subhanarayan contacted Niharika. They started talking again. Niharika still had feelings, but she was afraid to show them because her heart had been hurt before.</p></div>
+   <div class="paper"><span class="sticker">🦋</span><div class="tag">THE SEPARATE JOURNEYS</div><h3>Two Hearts, More Lessons</h3><p>Once again, they separated. Both loved different people and hoped things would work out. But those relationships also ended in heartbreak. Life gave them lessons, time, and a chance to grow.</p></div>
+   <div class="quote">“Maybe they needed time to become ready for the love they both deserved.”</div>
+  </section>
+
+  <section class="chapter" data-chapter="3">
+   <div class="chapter-head"><div class="chapter-num">CHAPTER 04 · THE SECOND CHANCE</div><h2>And Then Came 2026 ❤️</h2><p class="sub">Some connections find their way back home.</p></div>
+   <div class="art"><span>✨</span><span>💗</span><span>🥰</span><span>✨</span></div>
+   <div class="paper"><span class="sticker">💞</span><div class="tag">2026 · FOUND EACH OTHER AGAIN</div><h3>This Time, It's Different</h3><p>In 2026, Niharika and Subhanarayan contacted each other again. Conversations began, feelings returned, and this time love came from both sides. No more hiding feelings. No more wondering. They chose each other.</p></div>
+   <div class="paper"><span class="sticker">🏡</span><div class="tag">A NEW BEGINNING</div><h3>Meeting the Family</h3><p>Now they are in a relationship and dream of getting married. Subhanarayan has met Niharika's family. What began as a school-time love story has become a shared dream for the future.</p></div>
+   <div class="quote">“After all those years, the same two hearts found each other again.”</div>
+  </section>
+
+  <section class="chapter" data-chapter="4">
+   <div class="chapter-head"><div class="chapter-num">CHAPTER 05 · OUR FOREVER</div><h2>A Little Note for You 💗</h2><p class="sub">To my favourite person, Subhanarayan…</p></div>
+   <div class="art"><span>🧸</span><span>💐</span><span>💍</span><span>❤️</span></div>
+   <div class="paper"><div class="tag">FROM YOUR NIHARIKA</div><h3>My Favourite Chapter</h3><p>I don't know whether it was destiny or coincidence that brought us together in school, separated us, and brought us back again.</p><p>We had our own journeys and experienced heartbreaks. But today, I'm happy that we found each other again.</p><p>You are not just a part of my past. You are the person I want in my future.</p><p>I don't want a perfect love story. I just want a real one, with you. 🥹❤️</p></div>
+   <div class="final">
+    <div class="eyebrow">ONE LAST LITTLE SURPRISE</div><h2>Will You Stay Forever? 🥺</h2>
+    <p class="sub">I kept one more message just for you…</p>
+    <button class="reveal" id="reveal">Open my secret note 💌</button>
+    <div class="secret" id="secret"><div style="font-size:35px">💍❤️</div><h3>My Forever Person</h3><p class="sub">Dear Subhanarayan,</p><p class="sub">I want more birthdays, silly fights, endless conversations, little dates, family moments and a lifetime of memories with you.</p><p class="sub">I choose you. Today, tomorrow and always.</p><h3>Yours forever, Niharika 😘</h3><div style="font-size:25px">2015–2016 → 2026 → ∞</div></div>
+   </div>
+  </section>
+  <div class="dots" id="dots" aria-label="Chapter progress"><span class="dot on"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
+  <div class="nav"><button class="prev" id="prev" disabled>← Previous</button><button class="next" id="next">Next chapter 💗 →</button></div>
+ </div>
+ <footer><div style="font-size:24px;color:#d8759c">♥ ♥ ♥</div><p>Our story is still being written…</p><b>NIHARIKA & SUBHANARAYAN · FOREVER ♡</b></footer>
+</div>
+<script>
+const chapters=[...document.querySelectorAll('.chapter')],dots=[...document.querySelectorAll('.dot')],bar=document.getElementById('bar');
+let current=0;
+function show(n){current=Math.max(0,Math.min(chapters.length-1,n));chapters.forEach((c,i)=>c.classList.toggle('active',i===current));dots.forEach((d,i)=>d.classList.toggle('on',i===current));bar.style.width=((current+1)/chapters.length*100)+'%';document.getElementById('prev').disabled=current===0;document.getElementById('next').textContent=current===chapters.length-1?'Read from beginning ↺':'Next chapter 💗 →';document.querySelector('.book').scrollIntoView({behavior:'smooth',block:'start'});}
+document.getElementById('next').addEventListener('click',()=>show(current===chapters.length-1?0:current+1));
+document.getElementById('prev').addEventListener('click',()=>show(current-1));
+document.getElementById('reveal').addEventListener('click',()=>{const s=document.getElementById('secret');s.classList.toggle('show');document.getElementById('reveal').textContent=s.classList.contains('show')?'Close my note 💗':'Open my secret note 💌';});
+const holder=document.getElementById('floating');for(let i=0;i<15;i++){const h=document.createElement('span');h.className='float-heart';h.textContent=['♥','♡','✦'][i%3];h.style.left=(Math.random()*100)+'%';h.style.animationDuration=(9+Math.random()*12)+'s';h.style.animationDelay=(-Math.random()*18)+'s';h.style.fontSize=(14+Math.random()*20)+'px';holder.appendChild(h);}
+</script>
+</body>
+</html>
